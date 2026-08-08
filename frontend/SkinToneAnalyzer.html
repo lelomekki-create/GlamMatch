@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GlamMatch | Skin Tone Analyzer </title>
+
+<style>
+* {
+  background: #fff2d9;
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+:root {
+  --bg: #FAF4EC;
+  --primary: #E6B17E;
+  --primary-light: #F2D6BC;
+  --text-dark: #2F2F2F;
+  --text-light: #7A6F64;
+  --card-bg: #FFF8F1;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-dark);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 80px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+ nav {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #6b6b6b;
+        font-size: 14px;
+        padding: 8px 10px;
+        border-radius: 6px;
+        position: relative;
+      }
+nav a:hover {
+        background: #fbf5f2;
+        color: #3c3c3c;
+      }
+
+      /* active */
+      nav a.active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 2px;
+        background: #c38a5f;
+        border-radius: 5px;
+      }
+
+
+/* HERO */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 70px 80px 40px;
+}
+
+.hero-text {
+  max-width: 520px;
+}
+
+.hero-text h5 { color: var(--text-light); margin-bottom: 10px; }
+
+.hero-text h1 {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero-text p {
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+/* BUTTON */
+.primary-btn {
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 16px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+/* IMAGE */
+.hero-image {
+  position: relative;
+  margin-right: 100px;
+}
+
+.hero-image img {
+  width: 320px;
+  border-radius: 18px;
+}
+
+.camera-icon {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg,#E6B17E,#fff);
+  font-size: 22px;
+}
+
+/* HOW IT WORKS */
+.how-it-works {
+  text-align: center;
+  padding: 60px 0 90px;
+}
+
+.steps-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 70px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.step:hover {
+  transform: translateY(-10px);
+}
+
+.step-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #E6B17E;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+
+.line {
+  width: 90px;
+  height: 2px;
+  background-color: #2F2F2F;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="navbar">
+  <div class="logo">
+    <div class="logo-circle">GM</div>
+    <strong>GlamMatch</strong>
+  </div>
+
+  <div class="nav-links">
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="proudect.html">Products</a>
+      <a href="SkinToneAnalyzer.html" class="active">Skin Tone Analyzer</a>
+      <a href="smart-sizing.html">Smart Sizing</a>
+      <a href="Styling.html">Styling Assistant</a>
+    </nav>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h5>Discover Your Perfect</h5>
+
+    <h1>
+      Find Your Skin Tone<br>
+      in Seconds
+    </h1>
+
+    <p>
+      Analyze your skin tone and undertone accurately
+      using AI, and get personalized makeup recommendations
+    </p>
+
+    <button class="primary-btn" onclick="checkLogin()">
+      Start Analysis
+    </button>
+  </div>
+
+  <div class="hero-image">
+    <img src="img/girl.jpeg">
+    <div class="camera-icon">📷</div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+  <div class="steps-line">
+    <div class="step">
+      <div class="step-circle">📷</div>
+      <span>Take a photo</span>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="step">
+      <div class="step-circle">😊</div>
+      <span>Analyze skin tone</span>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="step">
+      <div class="step-circle">📊</div>
+      <span>View results</span>
+    </div>
+  </div>
+</section>
+
+<script>
+function checkLogin() {
+  let user = localStorage.getItem("glammatch_user");
+
+  if (user) {
+    // 🔥 المستخدم مسجل → يدخل مباشرة
+    window.location.href = "Takephoto.html";
+  } else {
+    // 🔥 مش مسجل
+    localStorage.setItem("afterLoginRedirect", "Takephoto.html");
+
+    alert("⚠️ يرجى تسجيل الدخول أولاً");
+
+    window.location.href = "signin.html";
+  }
+}
+</script>
+
+</body>
+</html>

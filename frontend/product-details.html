@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details | GlamMatch</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #fff1d9;
+        color: #3b2f2f;
+        padding: 40px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: auto;
+        background: #fff;
+        border-radius: 25px;
+        padding: 30px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+      }
+
+      .back {
+        display: inline-block;
+        margin-bottom: 20px;
+        text-decoration: none;
+        color: #c38a5f;
+        font-weight: 500;
+      }
+
+      .product {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .product img {
+        width: 300px;
+        border-radius: 20px;
+        object-fit: contain;
+        background: #fafafa;
+        padding: 20px;
+      }
+
+      .info h1 {
+        margin-bottom: 10px;
+      }
+
+      .price {
+        color: #c38a5f;
+        font-size: 20px;
+        margin-bottom: 15px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #f3e6da;
+        border-radius: 10px;
+        font-size: 13px;
+        margin-right: 5px;
+        margin-bottom: 10px;
+      }
+
+      .desc {
+        margin-top: 15px;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .btn {
+        margin-top: 20px;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 10px;
+        background: #e7b888;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <a class="back" href="proudect.html">← Back to Products</a>
+
+      <div class="product">
+        <img id="pImg" src="" />
+
+        <div class="info">
+          <h1 id="pName">Product Name</h1>
+
+          <div class="price" id="pPrice">$0</div>
+
+          <div>
+            <span class="badge" id="pCategory"></span>
+            <span class="badge" id="pBrand"></span>
+            <span class="badge" id="pTone"></span>
+          </div>
+
+          <p class="desc">
+            This product is carefully selected to match your style and skin
+            tone. It is part of GlamMatch AI fashion system.
+          </p>
+
+          <button class="btn" onclick="saveProduct()">Add to Saved</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // أخذ البيانات من الرابط
+      const params = new URLSearchParams(window.location.search);
+
+      document.getElementById("pName").innerText = params.get("name");
+      document.getElementById("pPrice").innerText = "$" + params.get("price");
+      document.getElementById("pCategory").innerText = params.get("category");
+      document.getElementById("pBrand").innerText = params.get("brand");
+      document.getElementById("pTone").innerText = params.get("tone");
+      document.getElementById("pImg").src = params.get("image");
+
+      async function saveProduct() {
+        const uid = localStorage.getItem("uid");
+
+        const product = {
+          uid,
+          name: params.get("name"),
+          category: params.get("category"),
+          brand: params.get("brand"),
+          price: params.get("price"),
+          tone: params.get("tone"),
+          image: params.get("image"),
+        };
+
+        try {
+          const res = await fetch("http://localhost:5000/api/saved-items", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(product),
+          });
+
+          const data = await res.json();
+
+          if (data.success) {
+            alert("Saved successfully ✔️");
+
+            window.location.href = "saved-items.html";
+          }
+        } catch (err) {
+          alert("Error saving product");
+
+          console.log(err);
+        }
+      }
+    </script>
+  </body>
+</html>

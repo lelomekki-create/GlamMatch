@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GlamMatch | AI Matches</title>
+    <style>
+        
+        * { box-sizing: border-box; margin: 0; padding: 0 }
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #fff2d9;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+            min-height: 90vh;
+            overflow: hidden;
+        }
+
+        /* Navigation Bar */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 30px;
+            border-bottom: 1px solid #f2ece8;
+        }
+
+        .brand { display: flex; gap: 12px; align-items: center; text-decoration: none; color: #2c2a29; }
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;}
+
+.logo-circle{
+  width:38px;height:38px;background:#e7b888;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}        
+        nav a { margin-left: 20px; text-decoration: none; color: #777; font-size: 14px; transition: 0.3s; }
+        nav a:hover { color: #c38a5f; }
+        nav a.active { color: #c38a5f; font-weight: 600; }
+
+        /* Page Content */
+        .content { padding: 40px; }
+        
+        .ai-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .ai-header h1 { font-size: 28px; color: #3b2f2f; margin-bottom: 8px; }
+        .ai-header p { color: #8b7f77; font-size: 15px; }
+
+        /* Grid for Match Cards */
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .match-card {
+            background: #fff;
+            border-radius: 15px;
+            border: 1px solid #f0eae6;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+           
+        }
+
+        .match-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+        }
+
+       
+        .match-card img {
+    width: 100%;
+    height: 320px; 
+    object-fit: cover; 
+    object-position: center top; 
+    border-bottom: 1px solid #f9f9f9;
+    
+}
+
+        .match-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #c38a5f;
+            backdrop-filter: blur(4px);
+            border: 1px solid #e3b88e;
+            z-index: 10;
+        }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body h3 { font-size: 16px; color: #3b2f2f; margin-bottom: 6px; }
+        .card-body p { font-size: 13px; color: #8b7f77; line-height: 1.4; margin-bottom: 15px; }
+
+        .why-match {
+            background: #fff9f5;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            color: #a67c52;
+            border-left: 3px solid #e3b88e;
+            margin-top: auto; 
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background: #e3b88e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .action-btn:hover { background: #c38a5f; }
+
+        @media (max-width: 600px) {
+            .content { padding: 20px; }
+            .matches-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+               <div class="logo">
+    <div class="logo-circle">GM</div>
+    <span>GlamMatch</span>
+  </div>
+            <nav>
+                <a href="profile.html">Style Profile</a>
+                <a href="ai-matches.html" class="active">AI Matches</a>
+                <a href="wardrobe.html">Virtual Wardrobe</a>
+                <a href="saved-items.html">Saved Items</a>
+                <a href="favourites.html" >My Favourites</a>
+                
+                
+               
+                
+            </nav>
+        </header>
+
+        <main class="content">
+            <section class="ai-header">
+                <h1>Tailored For You</h1>
+                <p>Based on your <b>Warm Beige</b> skin tone and <b>Minimalist</b> style preference.</p>
+            </section>
+
+            <div class="matches-grid">
+                <!-- Item 1 -->
+                <div class="match-card">
+                    <div class="match-badge">98% Match</div>
+                    <img src="img/navy-coat.jpeg" alt="Navy Trench Coat">
+                    <div class="card-body">
+                        <h3>Classic Navy Trench</h3>
+                        <p>A structured piece that complements your style profile.</p>
+                        <div class="why-match">
+                            ✨ Deep navy creates a stunning contrast with your warm undertone.
+                        </div>
+                        <button class="action-btn">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="match-card">
+                    <div class="match-badge">95% Match</div>
+                    <img src="img/silk-scarf.jpg" alt="Olive Scarf">
+                    <div class="card-body">
+                        <h3>Olive Silk Scarf</h3>
+                        <p>Perfect for adding a touch of elegance to your outfits.</p>
+                        <div class="why-match">
+                            ✨ Olive green is one of your recommended "Power Palette" colors.
+                        </div>
+                        <button class="action-btn">Add to Wardrobe</button>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="match-card">
+                    <div class="match-badge">92% Match</div>
+                    <img src="img/lipstick-swatch.jpg" alt="Lipstick">
+                    <div class="card-body">
+                        <h3>Terracotta Matte</h3>
+                        <p>Natural warmth that enhances your complexion.</p>
+                        <div class="why-match">
+                            ✨ This shade matches your skin's natural warmth perfectly.
+                        </div>
+                        <button class="action-btn">Try on Camera</button>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="match-card">
+                    <div class="match-badge">89% Match</div>
+                    <img src="img/silver-earrings.jpeg" alt="Jewelry">
+                    <div class="card-body">
+                        <h3>Silver Hoops</h3>
+                        <p>Minimalist accessories for a polished final look.</p>
+                        <div class="why-match">
+                            ✨ Recommended to pair with your Navy Trench for a clean aesthetic.
+                        </div>
+                        <button class="action-btn">Save for Later</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+
+const buttons = document.querySelectorAll('.action-btn');
+
+buttons.forEach(button => {
+
+    button.addEventListener('click', async function () {
+
+        const card = this.closest('.match-card');
+
+        const productName =
+            card.querySelector('h3').innerText;
+
+        const productDescription =
+            card.querySelector('p').innerText;
+
+        const uid = localStorage.getItem("uid");
+
+        const action = this.innerText.trim();
+
+        // ==========================
+        // VIEW DETAILS
+        // ==========================
+
+        if (action === "View Details") {
+
+            alert(
+                "Product: " + productName +
+                "\n\nDescription: " +
+                productDescription +
+                "\n\nAI Match Recommendation ⭐"
+            );
+
+            return;
+        }
+
+        // ==========================
+        // TRY ON CAMERA
+        // ==========================
+
+        if (action === "Try on Camera") {
+
+            alert("Camera feature coming soon 📷");
+
+            return;
+        }
+
+        // ==========================
+        // باقي الأزرار تحتاج Login
+        // ==========================
+
+        if (!uid) {
+            alert("Please login first");
+            return;
+        }
+
+        const item = {
+
+            uid: uid,
+
+            name: productName,
+
+            category: "AI Match",
+
+            image: card.querySelector('img').src,
+
+            brand: "GlamMatch"
+
+        };
+
+        let url = "";
+
+        // Add to Wardrobe
+
+        if (action === "Add to Wardrobe") {
+
+            url = "http://localhost:5000/api/wardrobe";
+
+        }
+
+        // Save for Later
+
+        else if (action === "Save for Later") {
+
+            url = "http://localhost:5000/api/saved-items";
+
+        }
+
+        else {
+            return;
+        }
+
+        try {
+
+            const res = await fetch(url, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(item)
+
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+
+                const oldText = this.innerText;
+
+                this.innerText = "✓ Added";
+
+                setTimeout(() => {
+
+                    this.innerText = oldText;
+
+                }, 1500);
+
+            }
+
+            else {
+
+                alert(data.message || "Operation failed");
+
+            }
+
+        }
+
+        catch (err) {
+
+            console.log(err);
+
+            alert("Server Error");
+
+        }
+
+    });
+
+});
+
+</script>
+</body>
+</html>

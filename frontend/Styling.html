@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlamMatch | Styling Assistant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#FFF4DE;
+  --primary:#D89B63;
+  --secondary:#F3E3CF;
+  --dark:#2F2F2F;
+  --card:#ffffff;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+}
+
+/* HEADER */
+header{
+  padding:20px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:600;
+}
+.logo span{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+}
+
+ nav {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #6b6b6b;
+        font-size: 14px;
+        padding: 8px 10px;
+        border-radius: 6px;
+        position: relative;
+      }
+nav a:hover {
+        background: #fbf5f2;
+        color: #3c3c3c;
+      }
+
+      /* active */
+      nav a.active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 2px;
+        background: #c38a5f;
+        border-radius: 5px;
+      }
+
+
+/* LAYOUT */
+.container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  padding:30px 60px;
+}
+
+/* INPUTS */
+.card{
+  background:var(--card);
+  padding:25px;
+  border-radius:20px;
+}
+
+select{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+button{
+  margin-top:15px;
+  padding:12px;
+  width:100%;
+  border:none;
+  border-radius:30px;
+  background:var(--primary);
+  color:#fff;
+  cursor:pointer;
+  font-weight:500;
+}
+
+/* RESULTS */
+.outfit{
+  background:#fff;
+  padding:20px;
+  border-radius:20px;
+  margin-bottom:20px;
+  box-shadow:0 10px 20px rgba(0,0,0,.05);
+  transition:.3s;
+}
+
+.outfit:hover{
+  transform:translateY(-5px);
+}
+
+.outfit h3{
+  margin-top:0;
+  color:var(--primary);
+}
+
+.item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:8px 0;
+}
+
+.icon{
+  width:32px;
+  height:32px;
+  background:var(--secondary);
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+}
+
+/* TIPS */
+.tips{
+  margin:30px 60px;
+  background:var(--secondary);
+  padding:20px;
+  border-radius:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo"><span>GM</span> GlamMatch</div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="proudect.html">Products</a>
+    <a href="SkinToneAnalyzer.html">Skin Tone Analyzer</a>
+    <a href="smart-sizing.html">Smart Sizing</a>
+    <a href="Styling.html" class="active">Styling Assistant</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- INPUT -->
+  <div class="card">
+    <h2>Style Inputs</h2>
+
+    <select id="occasion">
+      <option>Casual</option>
+      <option>Work</option>
+      <option>Party</option>
+    </select>
+
+    <select id="style">
+      <option>Minimal</option>
+      <option>Elegant</option>
+      <option>Streetwear</option>
+    </select>
+
+    <select id="weather">
+      <option>Hot</option>
+      <option>Cold</option>
+      <option>Rainy</option>
+    </select>
+
+    <select id="color">
+      <option>Neutral</option>
+      <option>Dark</option>
+      <option>Pastel</option>
+    </select>
+
+    <button onclick="getOutfit()">Get Outfit Ideas</button>
+  </div>
+
+  <!-- OUTPUT -->
+  <div id="results"></div>
+
+</div>
+
+<div class="tips">
+  <h3>Styling Tips</h3>
+  <p>✔ Neutral colors = elegant look</p>
+  <p>✔ Avoid too many patterns</p>
+  <p>✔ Accessories upgrade your outfit</p>
+</div>
+
+<script>
+function getOutfit(){
+
+  const data = {
+    occasion: document.getElementById("occasion").value,
+    style: document.getElementById("style").value,
+    weather: document.getElementById("weather").value,
+    color: document.getElementById("color").value
+  };
+
+  fetch("http://localhost:5000/api/style", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  })
+  .then(res => {
+    if(!res.ok){
+      throw new Error("Server error");
+    }
+    return res.json();
+  })
+  .then(data => {
+
+    const container = document.getElementById("results");
+    container.innerHTML = "";
+
+    data.outfits.forEach(o=>{
+
+      function getIcon(item){
+
+  item = item.toLowerCase();
+
+  if(item.includes("shirt") || item.includes("top") || item.includes("t-shirt")){
+    return "👕";
+  }
+  if(item.includes("jeans") || item.includes("pants") || item.includes("trousers")){
+    return "👖";
+  }
+  if(item.includes("shoes") || item.includes("sneakers")){
+    return "👟";
+  }
+  if(item.includes("bag")){
+    return "👜";
+  }
+  if(item.includes("dress")){
+    return "👗";
+  }
+  if(item.includes("jacket") || item.includes("coat")){
+    return "🧥";
+  }
+
+  return "✨"; // fallback
+}
+
+const itemsHTML = o.items.map(item => `
+  <div class="item">
+    <div class="icon">${getIcon(item)}</div>
+    <span>${item}</span>
+  </div>
+`).join("");
+
+      container.innerHTML += `
+        <div class="outfit">
+          <h3>✨ ${o.name}</h3>
+          ${itemsHTML}
+        </div>
+      `;
+    });
+
+  })
+  .catch(err=>{
+    console.error(err);
+    alert("المشكلة: " + err.message);
+  });
+}
+</script>
+
+</body>
+</html>

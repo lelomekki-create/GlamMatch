@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GlamMatch | Products</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #fff1d9;
+        color: #3b2f2f;
+      }
+
+      header {
+        padding: 20px 80px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+      }
+
+      .logo-circle {
+        width: 38px;
+        height: 38px;
+        background: #e7b888;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* NAV */
+      nav {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #6b6b6b;
+        font-size: 14px;
+        padding: 8px 10px;
+        border-radius: 6px;
+        position: relative;
+      }
+
+      nav a:hover {
+        background: #fbf5f2;
+        color: #3c3c3c;
+      }
+
+      nav a.active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 2px;
+        background: #c38a5f;
+        border-radius: 5px;
+      }
+
+      /* CONTAINER */
+      .container {
+        padding: 40px 80px;
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 30px;
+      }
+
+      .filters {
+        display: flex;
+        gap: 10px;
+      }
+
+      select,
+      .search {
+        padding: 10px;
+        border-radius: 20px;
+        border: none;
+        background: #fff;
+      }
+
+      .search {
+        width: 250px;
+      }
+
+      /* LAYOUT */
+      .layout {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 20px;
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+        background: #f3e6da;
+        padding: 40px;
+        border-radius: 20px;
+      }
+
+      .sidebar li {
+        list-style: none;
+        padding: 20px;
+        cursor: pointer;
+        border-radius: 10px;
+      }
+
+      .sidebar li:hover {
+        background: #e7b888;
+        color: #fff;
+      }
+
+      /* PRODUCTS */
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .product-card {
+        background: #fdf7f1;
+        padding: 15px;
+        border-radius: 20px;
+        text-align: center;
+        position: relative;
+      }
+
+      .heart {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        font-size: 16px;
+        color: #c7b4a5;
+        cursor: pointer;
+      }
+
+      .heart.active {
+        color: red;
+      }
+
+      .cart {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        cursor: pointer;
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 140px;
+        object-fit: contain;
+      }
+
+      .btn {
+        margin-top: 10px;
+        padding: 12px 26px;
+        border: none;
+        border-radius: 10px;
+        background: #e7b888;
+        cursor: pointer;
+      }
+
+      .popup {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #3b2f2f;
+        color: #fff;
+        padding: 12px 20px;
+        border-radius: 10px;
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <div class="logo-circle">GM</div>
+        <span>GlamMatch</span>
+      </div>
+
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="proudect.html" class="active">Products</a>
+        <a href="SkinToneAnalyzer.html">Skin Tone Analyzer</a>
+        <a href="smart-sizing.html">Smart Sizing</a>
+        <a href="Styling.html">Styling Assistant</a>
+      </nav>
+    </header>
+
+    <section class="container">
+      <div class="top-bar">
+        <div class="filters">
+          <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="makeup">Makeup</option>
+            <option value="skincare">Skincare</option>
+            <option value="clothing">Clothing</option>
+            <option value="accessories">Accessories</option>
+            <option value="shoes">Shoes</option>
+            <option value="bags">Bags</option>
+            <option value="fragrance">Fragrance</option>
+          </select>
+
+          <select id="brandFilter">
+            <option value="all">All Brands</option>
+            <option value="brand1">Brand 1</option>
+            <option value="brand2">Brand 2</option>
+          </select>
+
+          <select id="priceFilter">
+            <option value="all">Price</option>
+            <option value="low">Under $25</option>
+            <option value="mid">$25-$40</option>
+            <option value="high">Above $40</option>
+          </select>
+
+          <select id="skinToneFilter">
+            <option value="all">Skin Tone</option>
+            <option value="fair">Fair</option>
+            <option value="medium">Medium</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+
+        <input
+          class="search"
+          id="searchInput"
+          placeholder="Search products..."
+        />
+      </div>
+
+      <div class="layout">
+        <div class="sidebar">
+          <h3>Categories</h3>
+          <li data-cat="makeup">Makeup</li>
+          <li data-cat="skincare">Skincare</li>
+          <li data-cat="clothing">Clothing</li>
+          <li data-cat="accessories">Accessories</li>
+          <li data-cat="shoes">Shoes</li>
+          <li data-cat="bags">Bags</li>
+          <li data-cat="fragrance">Fragrance</li>
+        </div>
+
+        <div class="products-grid" id="products">
+          <!-- PRODUCTS -->
+
+          <div
+            class="product-card"
+            data-name="foundation"
+            data-category="makeup"
+            data-brand="brand1"
+            data-price="low"
+            data-tone="fair"
+          >
+            <span class="cart">🔖</span><span class="heart">♡</span>
+            <img src="img/Radiant Foundation.png" />
+            <h3>Foundation</h3>
+            <div>$24</div>
+            <button class="btn" onclick="goToDetails(this)">View</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-name="serum"
+            data-category="skincare"
+            data-brand="brand2"
+            data-price="high"
+            data-tone="fair"
+          >
+            <span class="cart">🔖</span><span class="heart">♡</span>
+            <img src="img/serum.png" />
+            <h3>Hydrating Serum</h3>
+            <div>$45</div>
+            <button class="btn" onclick="goToDetails(this)">View</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-name="cleanser"
+            data-category="skincare"
+            data-brand="brand1"
+            data-price="low"
+            data-tone="medium"
+          >
+            <span class="cart">🔖</span><span class="heart">♡</span>
+            <img src="img/Face Cleanser.png" />
+            <h3>Face Cleanser</h3>
+            <div>$20</div>
+            <button class="btn" onclick="goToDetails(this)">View</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-name="dress"
+            data-category="clothing"
+            data-brand="brand1"
+            data-price="high"
+            data-tone="fair"
+          >
+            <span class="cart">🔖</span><span class="heart">♡</span>
+            <img src="img/Elegant Dress .png" />
+            <h3>Elegant Dress</h3>
+            <div>$70</div>
+            <button class="btn" onclick="goToDetails(this)">View</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-name="shirt"
+            data-category="clothing"
+            data-brand="brand2"
+            data-price="mid"
+            data-tone="medium"
+          >
+            <span class="cart">🔖</span><span class="heart">♡</span>
+            <img src="img/Casual Shirt.png" />
+            <h3>Casual Shirt</h3>
+            <div>$30</div>
+            <button class="btn" onclick="goToDetails(this)">View</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-name="watch"
+            data-category="accessories"
+            data-brand="brand2"
+            data-price="high"
+            data-tone="dark"
+          >
+            <span class="cart">🔖</span><span class="heart">♡</span>
+            <img src="img/Luxury Watch.png" />
+            <h3>Luxury Watch</h3>
+            <div>$120</div>
+            <button class="btn" onclick="goToDetails(this)">View</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-name="necklace"
+            data-category="accessories"
+            data-brand="brand1"
+            data-price="mid"
+            data-tone="fair"
+          >
+            <span class="cart">🔖</span><span class="heart">♡</span>
+            <img src="img/Gold Necklace.png" />
+            <h3>Gold Necklace</h3>
+            <div>$55</div>
+            <button class="btn" onclick="goToDetails(this)">View</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-name="heels"
+            data-category="shoes"
+            data-brand="brand1"
+            data-price="mid"
+            data-tone="fair"
+          >
+            <span class="cart">🔖</span><span class="heart">♡</span>
+            <img src="img/High Heels.png" />
+            <h3>High Heels</h3>
+            <div>$60</div>
+            <button class="btn" onclick="goToDetails(this)">View</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-name="sneakers"
+            data-category="shoes"
+            data-brand="brand2"
+            data-price="mid"
+            data-tone="medium"
+          >
+            <span class="cart">🔖</span><span class="heart">♡</span>
+            <img src="img/Sport Sneaker.png" />
+            <h3>Sport Sneakers</h3>
+            <div>$65</div>
+            <button class="btn" onclick="goToDetails(this)">View</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-name="handbag"
+            data-category="bags"
+            data-brand="brand1"
+            data-price="mid"
+            data-tone="fair"
+          >
+            <span class="cart">🔖</span><span class="heart">♡</span>
+            <img src="img/Hand Bag .png" />
+            <h3>Hand Bag</h3>
+            <div>$40</div>
+            <button class="btn" onclick="goToDetails(this)">View</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-name="backpack"
+            data-category="bags"
+            data-brand="brand2"
+            data-price="low"
+            data-tone="dark"
+          >
+            <span class="cart">🔖</span><span class="heart">♡</span>
+            <img src="img/Backpack.png" />
+            <h3>Backpack</h3>
+            <div>$30</div>
+            <button class="btn" onclick="goToDetails(this)">View</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-name="perfume"
+            data-category="fragrance"
+            data-brand="brand1"
+            data-price="high"
+            data-tone="fair"
+          >
+            <span class="cart">🔖</span><span class="heart">♡</span>
+            <img src="img/Floral Perfume.png" />
+            <h3>Floral Perfume</h3>
+            <div>$50</div>
+            <button class="btn" onclick="goToDetails(this)">View</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="popup" id="popup">Saved successfully ✔️</div>
+
+    <script>
+      const carts = document.querySelectorAll(".cart");
+      const popup = document.getElementById("popup");
+
+      carts.forEach((btn) => {
+        btn.onclick = async () => {
+          const card = btn.closest(".product-card");
+
+          const uid = localStorage.getItem("uid");
+
+          const product = {
+            uid,
+            name: card.querySelector("h3").innerText,
+            category: card.dataset.category,
+            brand: card.dataset.brand,
+            price: card.dataset.price,
+            tone: card.dataset.tone,
+            image: card.querySelector("img").src,
+          };
+
+          try {
+            await fetch("http://localhost:5000/api/saved-items", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(product),
+            });
+
+            popup.innerText = "Saved successfully ✔️";
+            popup.style.display = "block";
+
+            setTimeout(() => {
+              popup.style.display = "none";
+            }, 1500);
+          } catch (err) {
+            popup.innerText = "Error saving ❌";
+            popup.style.display = "block";
+          }
+        };
+      });
+
+      const hearts = document.querySelectorAll(".heart");
+      hearts.forEach((btn) => {
+        btn.onclick = async () => {
+          const card = btn.closest(".product-card");
+          const uid = localStorage.getItem("uid");
+          const product = {
+            uid,
+            name: card.querySelector("h3").innerText,
+            category: card.dataset.category,
+            brand: card.dataset.brand,
+            price: card.dataset.price,
+            tone: card.dataset.tone,
+            image: card.querySelector("img").src,
+          };
+
+          try {
+            await fetch("http://localhost:5000/api/favourites", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(product),
+            });
+
+            btn.innerHTML = "❤️";
+
+            popup.innerText = "Added to favourites ❤️";
+            popup.style.display = "block";
+
+            setTimeout(() => {
+              popup.style.display = "none";
+            }, 1500);
+          } catch (err) {
+            popup.innerText = "Error ❌";
+            popup.style.display = "block";
+          }
+        };
+      });
+      const categoryFilter = document.getElementById("categoryFilter");
+      const brandFilter = document.getElementById("brandFilter");
+      const priceFilter = document.getElementById("priceFilter");
+      const skinToneFilter = document.getElementById("skinToneFilter");
+      const searchInput = document.getElementById("searchInput");
+
+      const cards = document.querySelectorAll(".product-card");
+
+      function filterProducts() {
+        const category = categoryFilter.value;
+        const brand = brandFilter.value;
+        const price = priceFilter.value;
+        const tone = skinToneFilter.value;
+        const search = searchInput.value.toLowerCase();
+
+        cards.forEach((card) => {
+          const cardCategory = card.dataset.category;
+          const cardBrand = card.dataset.brand;
+          const cardPrice = card.dataset.price;
+          const cardTone = card.dataset.tone;
+          const cardName = card.dataset.name.toLowerCase();
+
+          const matchCategory = category === "all" || cardCategory === category;
+
+          const matchBrand = brand === "all" || cardBrand === brand;
+
+          const matchPrice = price === "all" || cardPrice === price;
+
+          const matchTone = tone === "all" || cardTone === tone;
+
+          const matchSearch = cardName.includes(search);
+
+          if (
+            matchCategory &&
+            matchBrand &&
+            matchPrice &&
+            matchTone &&
+            matchSearch
+          ) {
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      }
+
+      categoryFilter.addEventListener("change", filterProducts);
+      brandFilter.addEventListener("change", filterProducts);
+      priceFilter.addEventListener("change", filterProducts);
+      skinToneFilter.addEventListener("change", filterProducts);
+      searchInput.addEventListener("input", filterProducts);
+
+      document.querySelectorAll(".sidebar li").forEach((item) => {
+        item.addEventListener("click", () => {
+          categoryFilter.value = item.dataset.cat;
+
+          filterProducts();
+        });
+      });
+      function goToDetails(btn) {
+        const card = btn.closest(".product-card");
+
+        const name = card.querySelector("h3").innerText;
+        const price = card.querySelector("div").innerText.replace("$", "");
+        const category = card.dataset.category;
+        const brand = card.dataset.brand;
+        const tone = card.dataset.tone;
+        const image = card.querySelector("img").src;
+
+        const url = `product-details.html?name=${encodeURIComponent(name)}&price=${price}&category=${category}&brand=${brand}&tone=${tone}&image=${image}`;
+
+        window.location.href = url;
+      }
+    </script>
+  </body>
+</html>

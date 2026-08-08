@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GlamMatch | Final Result</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#FFF4DE;
+  --primary:#D89B63;
+  --secondary:#F3E3CF;
+  --dark:#2F2F2F;
+  --muted:#7A7A7A;
+  --card:#ffffff;
+  --success:#6FB1A0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+}
+header{
+  padding:20px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600}
+.logo span{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  display:flex;align-items:center;justify-content:center
+}
+
+nav a {
+  margin-left: 30px;
+  text-decoration: none;
+  color: #3b2f2f;
+  font-weight: 500;
+}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,#F3E3CF,#FFF);
+  margin:0 20px;
+  border-radius:24px;
+  padding:30px 24px;
+  display:grid;
+  grid-template-columns:1fr 280px;
+  gap:24px;
+}
+
+.hero h1{margin:0;font-size:26px}
+.hero p{color:var(--muted);max-width:480px}
+
+.status{
+  margin-top:20px;
+  display:inline-block;
+  padding:8px 20px;
+  border-radius:30px;
+  background:var(--success);
+  color:#fff;
+  font-size:14px
+}
+
+.hero img{
+  width:100%;
+  border-radius:24px;
+  object-fit:cover;
+}
+
+/* MAIN */
+main{
+  max-width:1000px;
+  margin:40px auto;
+  padding:0 16px
+}
+
+/* SCORES */
+.scores{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:40px
+}
+
+.score{
+  background:var(--card);
+  border-radius:18px;
+  padding:18px;
+  text-align:center;
+  box-shadow:0 10px 20px rgba(0,0,0,.04)
+}
+
+.score span{
+  display:block;
+  margin-top:12px;
+  font-size:28px;
+  font-weight:600;
+  color:var(--primary)
+}
+
+/* DETAILS */
+.details{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:24px;
+  margin-bottom:40px
+}
+
+.box{
+  background:var(--card);
+  border-radius:28px;
+  padding:32px;
+  box-shadow:0 15px 30px rgba(0,0,0,.05)
+}
+
+.row{display:flex;justify-content:space-between;margin-bottom:16px}
+
+.label{color:var(--muted)}
+.value{font-weight:500}
+
+/* SHADES */
+.shades{display:flex;gap:18px;margin-top:20px}
+
+.shade{
+  width:90px;height:90px;border-radius:22px;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:8px;color:#fff;font-size:13px
+}
+
+.s1{background:#F1C9A5}
+.s2{background:#E0AE7E}
+.s3{background:#C8925F}
+
+/* CTA */
+.cta{
+  background:var(--primary);
+  color:#fff;
+  border-radius:24px;
+  padding:32px;
+  text-align:center
+}
+
+.cta button{
+  margin-top:20px;
+  border:none;
+  border-radius:30px;
+  padding:14px 36px;
+  font-size:15px;
+  cursor:pointer
+}
+
+.cta button.primary{
+  background:#fff;
+  color:var(--primary)
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo"><span>GM</span>GlamMatch</div>
+
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="proudect.html">Products</a>
+    <a href="SkinToneAnalyzer.html">Skin Tone Analyzer</a>
+    <a href="smart-sizing.html">Smart Sizing</a>
+    <a href="Styling.html">Styling Assistant</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>Your Final Skin Result</h1>
+    <p>This is your completed AI skin analysis based on your uploaded photo.</p>
+    <div class="status">Analysis Completed</div>
+  </div>
+
+  <img id="userImage"
+       src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e">
+</section>
+
+<main>
+
+<section class="scores">
+  <div class="score"><h3>Skin Tone</h3><span id="tone">--</span></div>
+  <div class="score"><h3>Undertone</h3><span id="undertone">--</span></div>
+  <div class="score"><h3>Skin Type</h3><span id="type">--</span></div>
+  <div class="score"><h3>Sensitivity</h3><span id="sensitivity">--</span></div>
+</section>
+
+<section class="details">
+  <div class="box">
+    <h2>Skin Breakdown</h2>
+    <div class="row"><span class="label">Tone Range</span><span class="value" id="range">--</span></div>
+    <div class="row"><span class="label">Oil Level</span><span class="value" id="oil">--</span></div>
+    <div class="row"><span class="label">Dry Areas</span><span class="value" id="dry">--</span></div>
+  </div>
+
+  <div class="box">
+    <h2>Best Foundation Shades</h2>
+    <div class="shades">
+      <div class="shade s1">Warm 220</div>
+      <div class="shade s2">Golden 230</div>
+      <div class="shade s3">Beige</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready to match your makeup?</h2>
+  <p>Discover products perfectly selected for your skin</p>
+  <button class="primary">Shop Matching Products</button>
+</section>
+
+</main>
+
+<script>
+
+window.onload = function(){
+
+  const savedImage = localStorage.getItem("userImage");
+
+  if(savedImage){
+    document.getElementById("userImage").src = savedImage;
+
+    fetch("http://localhost:5000/api/analyze", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ image: savedImage })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+      console.log("🔥 RESULT:", data);
+
+      if(data.error){
+        alert(data.error);
+        return;
+      }
+
+      // 🔥 تأكد العناصر موجودة
+      console.log("range element:", document.getElementById("range"));
+
+      document.getElementById("tone").innerText = data.tone;
+      document.getElementById("undertone").innerText = data.undertone;
+      document.getElementById("type").innerText = data.type;
+      document.getElementById("sensitivity").innerText = data.sensitivity;
+
+      document.getElementById("range").innerText = data.range;
+      document.getElementById("oil").innerText = data.oil;
+      document.getElementById("dry").innerText = data.dry;
+
+    })
+    .catch(err => {
+      console.error(err);
+      alert("خطأ بالاتصال بالسيرفر");
+    });
+
+  }else{
+    alert("ما في صورة!");
+  }
+
+}
+
+</script>>
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GlamMatch | Sign In</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <div
+      id="successMsg"
+      style="color: green; text-align: center; display: none"
+    ></div>
+    <style>
+      :root {
+        --bg: #fff4de;
+        --card: #ffffff;
+        --primary: #d89b63;
+        --primary-soft: #f3e3cf;
+        --text: #2f2f2f;
+        --muted: #7a7a7a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(180deg, #fff4de, #fff8ee);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      header {
+        width: 100%;
+        padding: 26px 70px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 18px;
+      }
+
+      .logo span {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .wrapper {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: var(--card);
+        border-radius: 28px;
+        padding: 38px;
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.12);
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+
+      input {
+        width: 100%;
+        padding: 13px;
+        border-radius: 14px;
+        border: 1px solid #e6d6c4;
+        margin-bottom: 15px;
+      }
+
+      .row {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 20px;
+      }
+
+      a {
+        color: var(--primary);
+        text-decoration: none;
+        font-size: 13px;
+      }
+
+      button {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 18px;
+        background: #d89b63;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .error {
+        color: red;
+        font-size: 13px;
+        text-align: center;
+        margin-bottom: 10px;
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <span>GM</span>
+        GlamMatch
+      </div>
+    </header>
+
+    <div class="wrapper">
+      <div class="card">
+        <h1>Sign in to GlamMatch</h1>
+        <p class="subtitle">Welcome back! Please enter your details</p>
+
+        <div class="error" id="errorMsg"></div>
+
+        <input type="email" id="email" placeholder="you@example.com" />
+        <input type="password" id="password" placeholder="••••••••" />
+
+        <div class="row">
+          <a href="forgot.html">Forgot password?</a>
+        </div>
+
+        <button onclick="login()">Sign in</button>
+
+        <div class="footer">
+          Don’t have an account?
+          <a href="register.html">Register</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      async function login() {
+        let email = document.getElementById("email").value.trim();
+        let password = document.getElementById("password").value.trim();
+        let error = document.getElementById("errorMsg");
+
+        error.style.display = "none";
+
+        if (!email || !password) {
+          error.style.display = "block";
+          error.innerText = "الرجاء إدخال الإيميل والباسورد";
+          return;
+        }
+
+        try {
+          const res = await fetch("http://localhost:5000/api/auth/login", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              email,
+              password,
+            }),
+          });
+
+          const data = await res.json();
+
+          if (res.ok) {
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("uid", data.uid);
+
+            document.getElementById("successMsg").style.display = "block";
+            document.getElementById("successMsg").innerText =
+              "Login successful...";
+
+            setTimeout(() => {
+              window.location.href = "home.html";
+            }, 1000);
+          } else {
+            error.style.display = "block";
+            error.style.color = "red";
+            error.innerText = data.message || "Invalid email or password";
+          }
+        } catch (err) {
+          error.style.display = "block";
+          error.innerText = "Server not connected";
+        }
+      }
+    </script>
+  </body>
+</html>

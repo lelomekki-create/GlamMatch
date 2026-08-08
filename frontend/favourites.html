@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlamMatch | My Favourites</title>
+    <style>
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #fff2d9; padding: 30px; color: #3b2f2f; }
+
+        .container {
+            max-width: 1180px; margin: 0 auto; background: #fff;
+            border-radius: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            min-height: 90vh; padding: 40px;
+        }
+
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px; border-bottom: 1px solid #f8f1eb; padding-bottom: 20px; }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+        .logo-circle { width: 38px; height: 38px; background: #e7b888; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+        nav a { margin-left: 20px; text-decoration: none; color: #b0a49c; font-size: 14px; font-weight: 500; }
+        nav a.active { color: #c38a5f; font-weight: 600; }
+
+        .page-header { margin-bottom: 40px; }
+        .page-header h1 { font-size: 32px; margin-bottom: 8px; }
+
+        .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 30px; }
+        
+        /* كرت المنتج */
+        .item-card { background: #fff; border-radius: 25px; border: 1px solid #f9f6f4; overflow: hidden; position: relative; transition: 0.3s; }
+        .item-card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.05); border-color: #e3b88e; }
+        
+        .img-wrapper { width: 100%; height: 240px; background: #fafaf9; display: flex; align-items: center; justify-content: center; }
+        .unsave-btn { position: absolute; top: 15px; right: 15px; background: #fff; border: none; width: 32px; height: 32px; border-radius: 50%; color: #ff8e8e; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+        
+        .item-info { padding: 20px; text-align: center; }
+        .item-category { font-size: 11px; font-weight: 700; color: #e3b88e; text-transform: uppercase; margin-bottom: 5px; display: block; }
+        
+        .add-to-wardrobe { width: calc(100% - 40px); margin: 0 20px 20px; padding: 12px; background: #e3b88e; color: white; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; }
+        .add-to-wardrobe:hover { background: #c38a5f; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">
+            <div class="logo-circle">GM</div>
+            <span>GlamMatch</span>
+        </div>
+        <nav>
+            <a href="profile.html">Style Profile</a>
+            <a href="ai-matches.html">AI Matches</a>
+            <a href="wardrobe.html">Virtual Wardrobe</a>
+            <a href="saved-items.html">Saved Items</a>
+            <a href="favourites.html" class="active">My Favourites</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h1>My Favourites ❤️</h1>
+            <p id="fav-count">Loading...</p>
+        </div>
+        <div class="items-grid" id="favGrid"></div>
+    </main>
+</div>
+
+<script>
+
+const uid = localStorage.getItem("uid");
+
+async function loadFavourites() {
+
+    const grid = document.getElementById("favGrid");
+    const countText = document.getElementById("fav-count");
+
+    try {
+
+        const res = await fetch(`http://localhost:5000/api/favourites/${uid}`);
+        const data = await res.json();
+
+        grid.innerHTML = "";
+
+        if (!data.items || data.items.length === 0) {
+
+            grid.innerHTML = "<p>No favourites added yet. ❤️</p>";
+            countText.innerText = "Your list is empty";
+
+            return;
+        }
+
+        countText.innerText =
+            `You have ${data.items.length} favourite items`;
+
+        data.items.forEach(item => {
+
+            grid.innerHTML += `
+                <div class="item-card">
+
+                    <button class="unsave-btn"
+                    onclick="removeFav('${item.id}')">✕</button>
+
+                    <div class="img-wrapper">
+                        <img src="${item.image}"
+                        style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+
+                    <div class="item-info">
+                        <span class="item-category">${item.category}</span>
+                        <h3>${item.name}</h3>
+                    </div>
+                  <button class="add-to-wardrobe"
+               onclick="addToWardrobe('${item.name}', '${item.category}', '${item.image}')">
+                ADD TO VIRTUAL WARDROBE
+               </button>
+
+                </div>
+            `;
+
+        });
+
+    } catch(error) {
+
+        console.log(error);
+
+    }
+
+}
+
+async function removeFav(id) {
+
+    try {
+
+        await fetch(`http://localhost:5000/api/favourites/${id}`, {
+            method: "DELETE"
+        });
+
+        loadFavourites();
+
+    } catch(error) {
+
+        console.log(error);
+
+    }
+
+}
+
+loadFavourites();
+async function addToWardrobe(name, category, image) {
+
+    const uid = localStorage.getItem("uid");
+
+    try {
+
+        const res = await fetch("http://localhost:5000/api/wardrobe", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                uid,
+                name,
+                category,
+                image
+            })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+            alert("Added to Virtual Wardrobe ❤️");
+        } else {
+            alert("Failed to add item");
+        }
+
+    } catch (error) {
+        console.log(error);
+    }
+}
+</script>
+
+</body>
+</html>

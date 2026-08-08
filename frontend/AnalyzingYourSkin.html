@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skin Analysis | GlamMatch</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #fff4de;
+        --card: #ffffff;
+        --primary: #d89b63;
+        --secondary: #f3e3cf;
+        --text-dark: #2f2f2f;
+        --text-light: #7a7a7a;
+        --success: #6fb1a0;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: var(--bg);
+        color: var(--text-dark);
+      }
+
+      header {
+        padding: 20px 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+      }
+
+      .logo span {
+        width: 36px;
+        height: 36px;
+        background: var(--primary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      nav a {
+        margin-left: 30px;
+        text-decoration: none;
+        color: #3b2f2f;
+        font-weight: 500;
+      }
+
+      main {
+        max-width: 1100px;
+        margin: auto;
+        padding: 40px 20px 80px;
+      }
+
+      .analysis-card {
+        background: var(--card);
+        border-radius: 24px;
+        padding: 32px;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 32px;
+      }
+
+      .image-box img {
+        width: 100%;
+        border-radius: 16px;
+      }
+
+      .badge {
+        margin-top: 12px;
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        background: var(--success);
+        color: white;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .result-box {
+        background: #fafafa;
+        padding: 20px;
+        border-radius: 16px;
+      }
+
+      .tone-bar {
+        height: 10px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #f5d7b2, #c68c5a);
+      }
+
+      .recommendations {
+        margin-top: 32px;
+        background: var(--secondary);
+        padding: 24px;
+        border-radius: 20px;
+      }
+
+      .shade-list {
+        display: flex;
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .shade {
+        width: 70px;
+        height: 70px;
+        border-radius: 16px;
+        color: white;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 6px;
+      }
+
+      .s1 { background: #f1c9a5; }
+      .s2 { background: #e0ae7e; }
+      .s3 { background: #c8925f; }
+
+      .actions {
+        margin-top: 30px;
+        display: flex;
+        gap: 16px;
+      }
+
+      button {
+        border: none;
+        border-radius: 30px;
+        padding: 12px 26px;
+        cursor: pointer;
+      }
+
+      .primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .outline {
+        background: transparent;
+        border: 1px solid var(--primary);
+        color: var(--primary);
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <header>
+      <div class="logo"><span>GM</span> GlamMatch</div>
+
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="proudect.html">Products</a>
+        <a href="SkinToneAnalyzer.html">Skin Tone Analyzer</a>
+        <a href="smart-sizing.html">Smart Sizing</a>
+        <a href="Styling.html">Styling Assistant</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="analysis-card">
+
+        <div class="image-box">
+          <img id="userImage" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" />
+          <div class="badge">Analysis Complete</div>
+        </div>
+
+        <div class="results">
+          <h2>Your Skin Analysis</h2>
+
+          <div class="grid">
+            <div class="result-box">
+              <h4>Skin Tone</h4>
+              <p id="tone">Loading...</p>
+              <div class="tone-bar"></div>
+            </div>
+
+            <div class="result-box">
+              <h4>Undertone</h4>
+            <p id="undertone">Loading...</p>
+            </div>
+
+            <div class="result-box">
+              <h4>Skin Type</h4>
+           <p id="type">Loading...</p>       
+           </div>
+
+            <div class="result-box">
+              <h4>Sensitivity</h4>
+              <p id="sensitivity">Loading...</p>
+            </div>
+          </div>
+
+          <div class="recommendations">
+            <h4>Recommended Foundation Shades</h4>
+
+            <div class="shade-list">
+              <div class="shade s1">Warm 220</div>
+              <div class="shade s2">Golden 230</div>
+              <div class="shade s3">Warm Beige</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <a href="Result.html">
+              <button class="primary">More details</button>
+            </a>
+
+        
+            <a href="Takephoto.html">
+              <button class="outline">Re-Analyze Photo</button>
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+    </main>
+<script>
+
+const img = document.getElementById("userImage");
+const savedImage = localStorage.getItem("userImage");
+
+if(!savedImage){
+  alert("الرجاء رفع صورة أولاً");
+  window.location.href = "Takephoto.html";
+}
+
+// عرض الصورة
+img.src = savedImage;
+
+// 🔥 إرسال الصورة للباك
+fetch("http://localhost:5000/api/analyze", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    image: savedImage
+  })
+})
+.then(async res => {
+  const data = await res.json();
+
+  // ❌ إذا في مشكلة (مثل no face)
+  if(!res.ok){
+    alert(data.message); // 🔥 هون الرسالة
+    window.location.href = "Takephoto.html";
+    throw new Error("Analysis failed");
+  }
+
+  return data;
+})
+.then(data => {
+
+  // ✅ تحديث النتائج
+  document.querySelector("#tone").innerText = data.tone;
+  document.querySelector("#undertone").innerText = data.undertone;
+  document.querySelector("#type").innerText = data.type;
+  document.querySelector("#sensitivity").innerText = data.sensitivity;
+  
+   localStorage.setItem("tone", data.tone);
+  localStorage.setItem("undertone", data.undertone);
+  localStorage.setItem("skinType", data.type);
+  localStorage.setItem("sensitivity", data.sensitivity);
+
+})
+.catch(err => {
+  console.error(err);
+});
+
+</script>
+  </body>
+</html>

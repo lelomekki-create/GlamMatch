@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlamMatch | Smart Sizing</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+
+:root {
+  --bg: #FAF4EC;
+  --primary: #E6B17E;
+  --primary-light: #F2D6BC;
+  --text-dark: #2F2F2F;
+  --text-light: #7A6F64;
+  --card-bg: #FFF8F1;
+}
+
+   
+body{background:#fff1d9;color:#3b2f2f;}
+
+
+header{
+  padding:20px 80px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;}
+
+.logo-circle{
+  width:38px;height:38px;background:#e7b888;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+/* NAV */
+     
+        nav {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #6b6b6b;
+        font-size: 14px;
+        padding: 8px 10px;
+        border-radius: 6px;
+        position: relative;
+      }
+nav a:hover {
+        background: #fbf5f2;
+        color: #3c3c3c;
+      }
+
+      /* active */
+      nav a.active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 2px;
+        background: #c38a5f;
+        border-radius: 5px;
+      }
+
+
+
+  
+       
+        /* ---------- Smart Sizing Layout ---------- */
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 40px;
+            width: 100%;
+        }
+
+        .sizing-card {
+            background: #fff; 
+            border-radius: 30px;
+            padding: 50px;
+            display: flex;
+            justify-content: space-between;
+            gap: 50px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.03);
+            border: 1px solid #f9f6f4;
+        }
+
+        .input-section { flex: 1.2; }
+        
+        .result-section { 
+            flex: 0.8; 
+            background: #fafaf9; 
+            border-radius: 25px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center;
+            border: 1px dashed #eecab5;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h2 { font-size: 32px; font-weight: 700; color: #3b2f2f; margin-bottom: 10px; }
+        .subtitle { font-size: 14px; color: #b0a49c; margin-bottom: 35px; }
+
+        
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 20px;
+        }
+        .form-group label { width: 80px; font-weight: 600; font-size: 14px; color: #7a6e66; }
+        
+        input, select { 
+            padding: 12px 18px; 
+            border-radius: 12px; 
+            border: 1px solid #f2ece8;
+            width: 160px;
+            outline: none;
+            font-size: 14px;
+            background: #fff;
+            transition: 0.3s;
+        }
+        input:focus { border-color: #e3b88e; }
+
+        .unit { font-size: 12px; color: #b0a49c; width: 30px; }
+
+        .calc-btn {
+            background: #e3b88e;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 15px;
+            margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(227, 184, 142, 0.2);
+            transition: 0.3s;
+        }
+        .calc-btn:hover { background: #c38a5f; transform: translateY(-3px); }
+
+        /* Result Section */
+        .res-label { font-size: 12px; color: #b0a49c; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .res-size { 
+            font-size: 90px; 
+            font-weight: 800; 
+            color: #e3b88e; 
+            margin: 10px 0; 
+            line-height: 1;
+        }
+        .res-desc { font-size: 18px; font-weight: 600; color: #3b2f2f; }
+        .guide-link { font-size: 13px; color: #b0a49c; margin-top: 25px; text-decoration: underline; cursor: pointer; }
+
+        .footer-msg { text-align: center; margin-top: 40px; font-size: 14px; color: #b0a49c; font-style: italic; }
+
+        @media (max-width: 850px) {
+            .sizing-card { flex-direction: column; padding: 30px; }
+            header { padding: 20px 5%; }
+        }
+    </style>
+</head>
+<body>
+    
+
+    
+       
+ <header>
+  <div class="logo">
+    <div class="logo-circle">GM</div>
+    <span>GlamMatch</span>
+  </div>
+
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="proudect.html">Products</a>
+    <a href="SkinToneAnalyzer.html">Skin Tone Analyzer</a>
+    <a href="smart-sizing.html" class="active">Smart Sizing</a>
+    <a href="Styling.html">Styling Assistant</a>
+  </nav>
+</header>
+
+    <div class="container">
+        <div class="sizing-card">
+            
+            <div class="input-section">
+                <h2>Smart Sizing</h2>
+                <p class="subtitle">AI-powered measurements for your perfect fit.</p>
+                
+                <div class="form-group">
+                    <label>Height:</label>
+                    <input type="number" id="heightInput" placeholder="165">
+                    <span class="unit">cm</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Weight:</label>
+                    <input type="number" id="weightInput" placeholder="62">
+                    <span class="unit">kg</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender:</label>
+                    <select id="genderInput">
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+                    </select>
+                </div>
+
+                <button class="calc-btn" onclick="calculateSize()">Analyze My Size</button>
+            </div>
+
+            <div class="result-section">
+                <p class="res-label">Your Best Match</p>
+                <h1 class="res-size" id="displaySize">-</h1>
+                <p class="res-desc" id="displayDesc">Waiting for input...</p>
+            </div>
+        </div>
+
+        <p class="footer-msg">"The perfect fit is the first step to confidence."</p>
+    </div>
+
+    <script>
+       async function calculateSize() {
+
+    const uid = localStorage.getItem("uid");
+
+    const height = document.getElementById("heightInput").value;
+    const weight = document.getElementById("weightInput").value;
+    const gender = document.getElementById("genderInput").value;
+
+    const displaySize = document.getElementById("displaySize");
+    const displayDesc = document.getElementById("displayDesc");
+
+    if (!height || !weight) {
+
+        alert("Please enter height and weight");
+        return;
+
+    }
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/sizing/calculate",
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    uid,
+                    height,
+                    weight,
+                    gender
+
+                })
+
+            }
+        );
+
+        const data = await response.json();
+
+        if (!data.success) {
+
+            alert(data.message);
+            return;
+
+        }
+     console.log("🔥 SAVING:", height, weight);
+
+// 🔥 تخزين مباشر
+localStorage.setItem("height", height.toString());
+localStorage.setItem("weight", weight.toString());
+localStorage.setItem("gender", gender);
+
+console.log("✅ AFTER SAVE:", localStorage.getItem("height"), localStorage.getItem("weight"));
+        displaySize.style.opacity = 0;
+
+        setTimeout(() => {
+
+            displaySize.innerText = data.size;
+            displayDesc.innerText = data.desc;
+
+            displaySize.style.opacity = 1;
+            displaySize.style.transition = "0.5s";
+
+        }, 200);
+
+    }
+
+    catch (error) {
+
+        console.log(error);
+        alert("Cannot connect to server");
+
+    }
+
+}
+    </script>
+</body>
+</html>

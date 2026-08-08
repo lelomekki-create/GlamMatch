@@ -1,0 +1,24 @@
+<button onclick="logout()">Logout</button>
+
+<script>
+async function logout() {
+
+  try {
+
+    await fetch("http://localhost:5000/api/auth/logout", {
+      method: "POST"
+    });
+
+    // 🧹 مسح كل بيانات المستخدم
+    localStorage.removeItem("uid");
+    localStorage.removeItem("token"); // لو عندك
+
+    // 🔁 رجوع لصفحة تسجيل الدخول
+    window.location.href = "signin.html";
+
+  } catch (err) {
+    console.log(err);
+    alert("Logout failed");
+  }
+}
+</script>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glam Match | Home</title>
+
+    <style>
+        :root {
+            --bg-color: #F9F1E2;
+            --nav-bg: #EED7A1;
+            --accent: #D4A373;
+            --text: #3E3E3E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+        }
+
+        /* Navbar */
+        header {
+            background-color: var(--nav-bg);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .logo-box {
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        /* User Icon & Dropdown */
+        .user-menu {
+            position: relative;
+        }
+
+        .user-icon {
+            width: 42px;
+            height: 42px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .user-icon:hover {
+            transform: scale(1.05);
+            background-color: #c48c5d;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 55px;
+            background-color: white;
+            min-width: 230px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            z-index: 1001;
+        }
+
+        /* يظهر عند الضغط */
+        .dropdown-content.show {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: var(--text);
+            padding: 14px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+            border-bottom: 1px solid #f9f1e2;
+            transition: 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #FDF9F2;
+            color: var(--accent);
+            padding-left: 25px;
+        }
+
+        .dashboard-title {
+            padding: 15px;
+            background: #FDF9F2;
+            font-weight: bold;
+            font-size: 13px;
+            color: var(--accent);
+        }
+
+        /* Main Landing Page Style */
+        .hero-section {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero-section h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #4A4A4A;
+        }
+
+        .hero-section p {
+            font-size: 18px;
+            color: #7A7A7A;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo-section">
+            <div class="logo-box">GM</div>
+            <span>GlamMatch</span>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </nav>
+
+        <!-- User Profile Dropdown -->
+        <div class="user-menu">
+
+            <!-- User Icon -->
+            <div class="user-icon" onclick="toggleMenu()">
+                👤
+            </div>
+
+            <!-- Dropdown -->
+            <div class="dropdown-content" id="dropdownMenu">
+
+                <div class="dashboard-title">
+                    MY STYLE DASHBOARD
+                </div>
+
+                <a href="#">👤 Style Profile</a>
+
+                <a href="#">
+                    ✨ AI Matches (85%)
+                </a>
+
+                <a href="#">
+                    👗 Virtual Wardrobe
+                </a>
+
+                <a href="#">
+                    📌 Saved Inspirations
+                </a>
+
+                <a href="#">
+                    ⚙️ Account Settings
+                </a>
+
+                <a href="#" style="color: #e5989b;">
+                    Logout
+                </a>
+
+            </div>
+        </div>
+
+    </header>
+
+    <main class="hero-section">
+
+        <h1>Your Smart Beauty Guide</h1>
+
+        <p>
+            Experience the future of fashion and beauty
+            with AI-driven matches tailored just for you.
+        </p>
+
+    </main>
+
+    <script>
+
+        function toggleMenu() {
+
+            document
+            .getElementById("dropdownMenu")
+            .classList.toggle("show");
+        }
+
+        // إغلاق القائمة عند الضغط خارجها
+        window.onclick = function(event) {
+
+            if (!event.target.closest('.user-menu')) {
+
+                let dropdown =
+                document.getElementById("dropdownMenu");
+
+                if (dropdown.classList.contains('show')) {
+
+                    dropdown.classList.remove('show');
+                }
+            }
+        }
+
+    </script>
+
+</body>
+</html>

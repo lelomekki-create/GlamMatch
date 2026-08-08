@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GlamMatch | Upload</title>
+
+<style>
+:root{
+  --bg:#FFF3DC;
+  --primary:#C47A3D;
+  --accent:#FFE0B2;
+  --text:#2E2E2E;
+  --glass:rgba(255,255,255,.75);
+}
+
+*{box-sizing:border-box;font-family:Inter, Arial, Helvetica, sans-serif;}
+body{margin:0;background:var(--bg);color:var(--text);}
+
+header{
+  padding:18px 36px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand .mark{width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center}
+
+nav a {
+  margin-left: 30px;
+  text-decoration: none;
+  color: #3b2f2f;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 6px;
+}
+
+nav a:hover { color: #c38a5f; }
+
+nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #c38a5f;
+  border-radius: 5px;
+}
+
+.hero{
+  max-width:1200px;margin:20px auto 60px;position:relative;
+  border-radius:26px;overflow:hidden;
+  box-shadow:0 30px 60px rgba(0,0,0,.08);
+}
+
+.hero img{width:100%;height:520px;object-fit:cover;display:block}
+
+.overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg, rgba(255,243,220,.9) 0%, rgba(255,243,220,.75) 40%, rgba(255,243,220,.2) 65%, rgba(0,0,0,.0) 100%);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:40px;
+}
+
+.content h1{font-size:44px;margin:0 0 10px}
+.content p{max-width:520px;line-height:1.7;font-size:15px}
+
+.glass{
+  background:var(--glass);backdrop-filter:blur(8px);
+  border-radius:22px;padding:26px;max-width:420px;margin-left:auto
+}
+
+.drop{
+  border:2px dashed var(--primary);border-radius:18px;padding:26px;text-align:center;background:#fff
+}
+
+.actions{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+
+.btn{
+  padding:12px 18px;border-radius:999px;border:none;cursor:pointer;font-size:14px
+}
+
+.btn.primary{background:var(--primary);color:#fff}
+.btn.ghost{background:var(--accent)}
+
+.preview img{width:100%;margin-top:14px;border-radius:14px;display:none}
+
+.camera-modal{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);
+  display:none;align-items:center;justify-content:center;z-index:999;
+}
+
+.camera-box{
+  width:90%;max-width:500px;background:#000;border-radius:20px;overflow:hidden;position:relative;
+}
+
+video{width:100%;height:400px;object-fit:cover}
+
+.camera-actions{
+  position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+}
+
+.camera-actions button{padding:10px 14px;border:none;border-radius:999px}
+
+.close-btn{
+  position:absolute;top:10px;right:10px;background:#fff;border:none;border-radius:50%;
+  width:35px;height:35px;cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="mark">GM</div> GlamMatch
+  </div>
+
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="proudect.html">Products</a>
+    <a href="SkinToneAnalyzer.html">Skin Tone Analyzer</a>
+    <a href="smart-sizing.html">Smart Sizing</a>
+    <a href="Styling.html">Styling Assistant</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" />
+
+  <div class="overlay">
+    <div class="content">
+      <h1>Upload a Photo<br/>Get Your Skin Match</h1>
+      <p>Upload a clear photo and we’ll analyze tone & undertone.</p>
+    </div>
+
+```
+<div class="glass">
+  <div class="drop">
+    <strong>Upload your photo</strong>
+
+    <div class="actions">
+
+      <label class="btn primary">
+        Choose Image
+        <input id="file" type="file" accept="image/*" hidden />
+      </label>
+
+      <button class="btn primary" id="openCamera">Take Photo</button>
+
+      <button class="btn ghost" id="analyze">Analyze</button>
+
+    </div>
+
+    <div class="preview">
+      <img id="preview">
+    </div>
+
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<div class="camera-modal" id="cameraModal">
+  <div class="camera-box">
+    <button class="close-btn" id="closeCamera">✕</button>
+    <video id="video" autoplay></video>
+
+```
+<div class="camera-actions">
+  <button id="captureBtn">Capture</button>
+</div>
+```
+
+  </div>
+</div>
+
+<script>
+const fileInput = document.getElementById('file');
+const preview = document.getElementById('preview');
+const analyzeBtn = document.getElementById('analyze');
+
+const openCamera = document.getElementById('openCamera');
+const cameraModal = document.getElementById('cameraModal');
+const video = document.getElementById('video');
+const closeCamera = document.getElementById('closeCamera');
+const captureBtn = document.getElementById('captureBtn');
+
+let selectedImage = null;
+let stream;
+
+// 📂 رفع صورة
+fileInput.addEventListener('change', e=>{
+  const file = e.target.files[0];
+  if(!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+    selectedImage = e.target.result;
+    preview.src = selectedImage;
+    preview.style.display='block';
+  };
+
+  reader.readAsDataURL(file);
+});
+
+// 📷 فتح الكاميرا
+openCamera.addEventListener('click', async ()=>{
+  cameraModal.style.display='flex';
+
+  stream = await navigator.mediaDevices.getUserMedia({
+    video:{facingMode:"user"}
+  });
+
+  video.srcObject = stream;
+});
+
+// 📸 تصوير
+captureBtn.addEventListener('click', ()=>{
+  const canvas = document.createElement('canvas');
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+
+  canvas.getContext('2d').drawImage(video,0,0);
+
+  selectedImage = canvas.toDataURL("image/png");
+
+  preview.src = selectedImage;
+  preview.style.display='block';
+
+  stopCamera();
+});
+
+closeCamera.addEventListener('click', stopCamera);
+
+function stopCamera(){
+  if(stream) stream.getTracks().forEach(t=>t.stop());
+  cameraModal.style.display='none';
+}
+
+// 🔥 زر التحليل (أهم تعديل)
+analyzeBtn.addEventListener('click', ()=>{
+  if(!selectedImage){
+    alert("الرجاء ارفاق صورة");
+    return;
+  }
+
+  // 🔥 تخزين الصورة
+  localStorage.setItem("userImage", selectedImage);
+
+  // 🔥 الانتقال
+  window.location.href="AnalyzingYourSkin.html";
+});
+</script>
+
+</body>
+</html>
